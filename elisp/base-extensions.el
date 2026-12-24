@@ -11,7 +11,10 @@
 ;; The formatter itself (ruff) must be installed on the system.
 ;; https://github.com/radian-software/apheleia
 (use-package apheleia
-  :commands apheleia-mode)
+  :commands apheleia-mode
+  :config
+  ;; js2-mode is not derived from js-mode, so apheleia does not know it.
+  (add-to-list 'apheleia-mode-alist '(js2-mode . prettier-javascript)))
 
 ;; Company is a text completion framework for Emacs. The name stands for "complete anything".
 ;; It uses pluggable back-ends and front-ends to retrieve and display completion candidates.

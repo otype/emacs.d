@@ -112,6 +112,13 @@ In Org buffers *(org-mode)*:
 
 ## 💻 Languages
 
+### 🐹 Go *(go-mode, only with `lang-go`, disabled by default)*
+
+| Binding | Command |
+|---|---|
+| `C-c C-r` | `go-remove-unused-imports` |
+| `C-c C-g` | `go-goto-imports` |
+
 ### 🦀 Rust *(rustic-mode)*
 
 | Binding | Command |

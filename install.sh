@@ -81,6 +81,11 @@ fi
 for tool in rust-analyzer rustfmt java pyright ruff shellcheck; do
   command -v "$tool" >/dev/null 2>&1 || warn "'$tool' not found (needed for Rust, Java, Python or shell support)"
 done
+# Checks for the disabled Go and JavaScript layers:
+# for server in gopls rust-analyzer pyright; do
+#   command -v "$server" >/dev/null 2>&1 || warn "language server '$server' not found (needed only if you use that language layer)"
+# done
+# command -v prettier >/dev/null 2>&1 || warn "'prettier' not found; JavaScript/HTML format-on-save will not work"
 if [ "$DEST" = "$HOME/.emacs.d" ] && [ -e "$HOME/.emacs" ]; then
   warn "$HOME/.emacs exists and takes precedence over $DEST/init.el; move it away"
 fi

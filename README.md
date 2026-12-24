@@ -38,9 +38,9 @@
 - 📝 **Notes:** [org-mode](https://orgmode.org/) with [org-modern](https://github.com/minad/org-modern) and [org-roam](https://www.orgroam.com/).
 - ⌨️ **Editing:** [which-key](https://github.com/justbur/emacs-which-key) shows the available keys after a prefix, [expreg](https://github.com/casouri/expreg), [iedit](https://github.com/victorhge/iedit), [move-text](https://github.com/emacsfodder/move-text) and [mwim](https://github.com/alezost/mwim.el) speed up everyday editing, and [vterm](https://github.com/akermu/emacs-libvterm) gives you a real terminal inside Emacs.
 - 💻 **Languages**, configured one file each:
-  - ✍️ for writing: [Java](/elisp/lang-java.el) (with [lsp-java](https://github.com/emacs-lsp/lsp-java)), [Rust](/elisp/lang-rust.el), [Python](/elisp/lang-python.el) (with [lsp-pyright](https://github.com/emacs-lsp/lsp-pyright)), [shell](/elisp/lang-shell.el) and [Lisp](/elisp/lang-lisp.el)
-  - 👀 for reading: [Go](/elisp/lang-go.el), [Terraform](/elisp/lang-terraform.el) and [HTML](/elisp/lang-web.el)
-  - 💤 available, disabled by default: [Elixir](/elisp/lang-elixir.el), [Haskell](/elisp/lang-haskell.el), [Java with JDEE](/elisp/lang-java-jdee.el), [JavaScript](/elisp/lang-javascript.el), [Ruby](/elisp/lang-ruby.el) and [Vala](/elisp/lang-vala.el)
+  - ✍️ for writing: [Java](/elisp/lang-java-lsp.el) (with [lsp-java](https://github.com/emacs-lsp/lsp-java)), [Rust](/elisp/lang-rust.el), [Python](/elisp/lang-python.el) (with [lsp-pyright](https://github.com/emacs-lsp/lsp-pyright)), [shell](/elisp/lang-shell.el) and [Lisp](/elisp/lang-lisp.el)
+  - 👀 for reading: [Go](/elisp/lang-go-read.el), [Terraform](/elisp/lang-terraform.el) and [HTML](/elisp/lang-web.el)
+  - 💤 available, disabled by default: [Elixir](/elisp/lang-elixir.el), [Haskell](/elisp/lang-haskell.el), [Go with LSP](/elisp/lang-go.el), [Java with JDEE](/elisp/lang-java.el), [JavaScript](/elisp/lang-javascript.el), [Ruby](/elisp/lang-ruby.el) and [Vala](/elisp/lang-vala.el)
 
 ## 📸 Preview
 

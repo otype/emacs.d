@@ -22,8 +22,8 @@
 (require 'base-global-keys)
 
 ;; Language layers
-(require 'lang-go)
-(require 'lang-java)
+(require 'lang-go-read)
+(require 'lang-java-lsp)
 (require 'lang-lisp)
 (require 'lang-python)
 (require 'lang-rust)
@@ -33,8 +33,9 @@
 
 ;; Disabled layers, kept for later:
 ;; (require 'lang-elixir)
+;; (require 'lang-go) ; full Go setup: LSP, linting, gofmt on save
 ;; (require 'lang-haskell)
-;; (require 'lang-java-jdee) ; old JDEE setup, replaced by lang-java
+;; (require 'lang-java) ; old JDEE setup, replaced by lang-java-lsp
 ;; (require 'lang-javascript)
 ;; (require 'lang-ruby)
 ;; (require 'lang-vala)
