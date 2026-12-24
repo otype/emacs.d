@@ -59,7 +59,7 @@
 - Font [Liberation Mono](https://github.com/liberationfonts/liberation-fonts)
 - A [Nerd Font](https://www.nerdfonts.com/) for the icons: install one with your package manager, or run `M-x nerd-icons-install-fonts` in Emacs
 - [ripgrep](https://github.com/BurntSushi/ripgrep) (`rg`) for project search (Helm falls back to ag if it is missing)
-- A C compiler, to build Tree-sitter grammars (Emacs asks on first use)
+- For Tree-sitter highlighting (Java, Python, JSON): Emacs 31 or higher and a C compiler; Emacs asks before building a grammar. On Emacs 30 the classic modes are used
 - Per language (optional):
   - Java: a JDK 21 or newer; the language server is downloaded on first use
   - Rust: `rustfmt` and [rust-analyzer](https://rust-analyzer.github.io/) (both via rustup)

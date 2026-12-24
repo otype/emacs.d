@@ -80,6 +80,7 @@
 ;; Tree-sitter modes (built in). Emacs offers to build a missing grammar, which
 ;; needs git and a C compiler. Shell is left out on purpose, see lang-shell.el.
 (use-package treesit
+  :if (>= emacs-major-version 31) ; `treesit-enabled-modes' is new in 31
   :ensure nil
   :custom
   (treesit-auto-install-grammar 'ask)
