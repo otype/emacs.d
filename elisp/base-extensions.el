@@ -298,6 +298,7 @@
 	  ("C-c r o" . org-id-get-create)
           ("C-c r t" . org-roam-tag-add)))
   :config
+  (make-directory org-roam-directory t)
   (org-roam-db-autosync-mode))
 
 ;; org-projectile provides functions for the creation of org-mode TODOs that are

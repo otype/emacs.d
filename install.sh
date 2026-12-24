@@ -189,10 +189,18 @@ fi
 
 if [ "$PACKAGES" -eq 1 ] && [ "$CHECK" -eq 0 ] && [ -f "$DEST/init.el" ]; then
   say "Installing Emacs packages (first run takes a few minutes)..."
-  if emacs --batch --init-directory "$DEST" -l "$DEST/init.el" </dev/null; then
+  # Batch mode does not activate installed packages, unlike a normal start, so
+  # do it before init.el. A failing `use-package' block only prints an error and
+  # Emacs still exits 0, so look for those in the output too.
+  log="$(mktemp)"
+  if emacs --batch --init-directory "$DEST" --eval '(package-activate-all)' \
+    -l "$DEST/init.el" </dev/null 2>&1 | tee "$log" &&
+    ! grep -q '^Error (use-package)' "$log"; then
+    rm -f "$log"
     say "OK    packages installed"
   else
-    die "package installation failed; start Emacs once to see the errors, or re-run this script"
+    rm -f "$log"
+    die "package installation failed, see the errors above; start Emacs once, or re-run this script"
   fi
 fi
 
