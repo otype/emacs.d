@@ -22,14 +22,20 @@
 (require 'base-global-keys)
 
 ;; Language layers
-;; (require 'lang-elixir)
-(require 'lang-go)
-;; (require 'lang-haskell)
-;; (require 'lang-java)
-(require 'lang-javascript)
+(require 'lang-go-read)
+(require 'lang-java-lsp)
 (require 'lang-lisp)
 (require 'lang-python)
-;; (require 'lang-ruby)
 (require 'lang-rust)
+(require 'lang-shell)
 (require 'lang-terraform)
+(require 'lang-web)
+
+;; Disabled layers, kept for later:
+;; (require 'lang-elixir)
+;; (require 'lang-go) ; full Go setup: LSP, linting, gofmt on save
+;; (require 'lang-haskell)
+;; (require 'lang-java) ; old JDEE setup, replaced by lang-java-lsp
+;; (require 'lang-javascript)
+;; (require 'lang-ruby)
 ;; (require 'lang-vala)

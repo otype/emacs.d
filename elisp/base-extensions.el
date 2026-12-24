@@ -7,8 +7,8 @@
   (pulsar-global-mode 1))
 
 ;; Format the buffer on save, asynchronously and without moving point. Enabled per mode
-;; (python-mode, web-mode) so it does not double up with gofmt/rustfmt on save.
-;; The formatter itself (black, prettier, ...) must be installed on the system.
+;; (Python) so it does not double up with rustfmt on save.
+;; The formatter itself (ruff) must be installed on the system.
 ;; https://github.com/radian-software/apheleia
 (use-package apheleia
   :commands apheleia-mode
@@ -70,12 +70,23 @@
   (setq-default ediff-highlight-all-diffs  'nil)
   (setq ediff-diff-options "-w"))
 
-;; Expand region increases the selected region by semantic units. Just keep pressing the key
-;; until it selects what you want.
-;; https://github.com/magnars/expand-region.el
-(use-package expand-region
-  :bind
-  ("C-=" . er/expand-region))
+;; Expreg grows the selection by syntax units, using Tree-sitter where a grammar
+;; is available. Just keep pressing the key until it selects what you want.
+;; https://github.com/casouri/expreg
+(use-package expreg
+  :bind (("C-="   . expreg-expand)
+         ("C-S-=" . expreg-contract)))
+
+;; Tree-sitter modes (built in). Emacs offers to build a missing grammar, which
+;; needs git and a C compiler. Shell is left out on purpose, see lang-shell.el.
+(use-package treesit
+  :ensure nil
+  :custom
+  (treesit-auto-install-grammar 'ask)
+  (treesit-enabled-modes '(java-ts-mode json-ts-mode python-ts-mode))
+  :config
+  ;; Where the json-mode package is still installed, it claims .json files.
+  (add-to-list 'major-mode-remap-alist '(json-mode . json-ts-mode)))
 
 ;; Forge allows you to work with Git forges, currently Github and Gitlab, from the comfort
 ;; of Magit and Emacs.
