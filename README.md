@@ -34,12 +34,13 @@
 
 - 🧱 **Foundation:** [use-package](https://jwiegley.github.io/use-package/), [helm](https://emacs-helm.github.io/helm/) (& various addons), [projectile](https://docs.projectile.mx/projectile/index.html), [flycheck](https://www.flycheck.org/en/latest/) and [smartparens](https://github.com/Fuco1/smartparens).
 - 🎨 **Looks:** [dashboard](https://github.com/emacs-dashboard/emacs-dashboard), [centaur-tabs](https://github.com/ema2159/centaur-tabs), [doom-modeline](https://seagle0128.github.io/doom-modeline/), [nerd-icons](https://github.com/rainstormstudio/nerd-icons.el), [pulsar](https://github.com/protesilaos/pulsar) (cursor highlight) and the current [Omarchy](https://omarchy.org) theme, which is followed live when you switch themes.
-- 🛠️ **Coding:** [magit](https://magit.vc/) (with [forge](https://magit.vc/manual/forge/)), and [lsp-mode](https://emacs-lsp.github.io/lsp-mode/) with [lsp-ui](https://github.com/emacs-lsp/lsp-ui) as the unified backend for completions, diagnostics, code actions and navigation, with [company](https://company-mode.github.io/) as the completion frontend. [apheleia](https://github.com/radian-software/apheleia) formats Python, JavaScript and HTML on save, and [claude-code-ide](https://github.com/manzaltu/claude-code-ide.el) brings Claude Code into Emacs (`C-c c`).
+- 🛠️ **Coding:** [magit](https://magit.vc/) (with [forge](https://magit.vc/manual/forge/)), and [lsp-mode](https://emacs-lsp.github.io/lsp-mode/) with [lsp-ui](https://github.com/emacs-lsp/lsp-ui) as the unified backend for completions, diagnostics, code actions and navigation, with [company](https://company-mode.github.io/) as the completion frontend. [apheleia](https://github.com/radian-software/apheleia) formats Python on save, and [claude-code-ide](https://github.com/manzaltu/claude-code-ide.el) brings Claude Code into Emacs (`C-c c`).
 - 📝 **Notes:** [org-mode](https://orgmode.org/) with [org-modern](https://github.com/minad/org-modern) and [org-roam](https://www.orgroam.com/).
-- ⌨️ **Editing:** [which-key](https://github.com/justbur/emacs-which-key) shows the available keys after a prefix, [expand-region](https://github.com/magnars/expand-region.el), [iedit](https://github.com/victorhge/iedit), [move-text](https://github.com/emacsfodder/move-text) and [mwim](https://github.com/alezost/mwim.el) speed up everyday editing, and [vterm](https://github.com/akermu/emacs-libvterm) gives you a real terminal inside Emacs.
+- ⌨️ **Editing:** [which-key](https://github.com/justbur/emacs-which-key) shows the available keys after a prefix, [expreg](https://github.com/casouri/expreg), [iedit](https://github.com/victorhge/iedit), [move-text](https://github.com/emacsfodder/move-text) and [mwim](https://github.com/alezost/mwim.el) speed up everyday editing, and [vterm](https://github.com/akermu/emacs-libvterm) gives you a real terminal inside Emacs.
 - 💻 **Languages**, configured one file each:
-  - ✅ active: [Go](/elisp/lang-go.el), [JavaScript](/elisp/lang-javascript.el), [Lisp](/elisp/lang-lisp.el), [Python](/elisp/lang-python.el) (with [lsp-pyright](https://github.com/emacs-lsp/lsp-pyright)), [Rust](/elisp/lang-rust.el) and [Terraform](/elisp/lang-terraform.el)
-  - 💤 available, disabled by default: [Elixir](/elisp/lang-elixir.el), [Haskell](/elisp/lang-haskell.el), [Java](/elisp/lang-java.el), [Ruby](/elisp/lang-ruby.el) and [Vala](/elisp/lang-vala.el)
+  - ✍️ for writing: [Java](/elisp/lang-java.el) (with [lsp-java](https://github.com/emacs-lsp/lsp-java)), [Rust](/elisp/lang-rust.el), [Python](/elisp/lang-python.el) (with [lsp-pyright](https://github.com/emacs-lsp/lsp-pyright)), [shell](/elisp/lang-shell.el) and [Lisp](/elisp/lang-lisp.el)
+  - 👀 for reading: [Go](/elisp/lang-go.el), [Terraform](/elisp/lang-terraform.el) and [HTML](/elisp/lang-web.el)
+  - 💤 available, disabled by default: [Elixir](/elisp/lang-elixir.el), [Haskell](/elisp/lang-haskell.el), [Java with JDEE](/elisp/lang-java-jdee.el), [JavaScript](/elisp/lang-javascript.el), [Ruby](/elisp/lang-ruby.el) and [Vala](/elisp/lang-vala.el)
 
 ## 📸 Preview
 
@@ -58,16 +59,12 @@
 - Font [Liberation Mono](https://github.com/liberationfonts/liberation-fonts)
 - A [Nerd Font](https://www.nerdfonts.com/) for the icons: install one with your package manager, or run `M-x nerd-icons-install-fonts` in Emacs
 - [ripgrep](https://github.com/BurntSushi/ripgrep) (`rg`) for project search (Helm falls back to ag if it is missing)
-- Formatters for format-on-save (optional, per language):
-  - [black](https://black.readthedocs.io/) — Python (`uv tool install black` or `pipx install black`)
-  - [prettier](https://prettier.io/) — JavaScript and HTML (`npm install -g prettier`)
-  - `gofmt` (ships with Go) and `rustfmt` (ships with rustup) are used for Go and Rust
-- Language servers for your active language layers:
-  - [gopls](https://pkg.go.dev/golang.org/x/tools/gopls) — Go
-  - [rust-analyzer](https://rust-analyzer.github.io/) — Rust
-  - [pyright](https://github.com/microsoft/pyright) — Python (`pip install pyright`)
-  - [elixir-ls](https://github.com/elixir-lsp/elixir-ls) — Elixir (only if you enable the layer)
-  - [terraform-ls](https://github.com/hashicorp/terraform-ls) — Terraform (optional)
+- A C compiler, to build Tree-sitter grammars (Emacs asks on first use)
+- Per language (optional):
+  - Java: a JDK 21 or newer; the language server is downloaded on first use
+  - Rust: `rustfmt` and [rust-analyzer](https://rust-analyzer.github.io/) (both via rustup)
+  - Python: [pyright](https://github.com/microsoft/pyright) and [ruff](https://docs.astral.sh/ruff/) (`uv tool install ruff`)
+  - Shell: [shellcheck](https://www.shellcheck.net/)
 
 ### ⚡ Installation
 
@@ -93,9 +90,9 @@ The installer is safe to run again: it fast-forwards an existing clone, leaves a
 | `--no-packages` | Skip the headless package installation; packages then install on the first start of Emacs |
 | `--name NAME`, `--email EMAIL` | Set `user-full-name` and `user-mail-address` instead of using `git config` |
 
-It only warns about missing extras (Liberation Mono, a Nerd Font, `rg`, language servers, `black`, `prettier`) and never installs system packages. On an Omarchy host with the `omarchy-emacs` package it also links the Omarchy theme file (see [Project layout](#-project-layout)).
+It only warns about missing extras (Liberation Mono, a Nerd Font, `rg`, language tools) and never installs system packages. On an Omarchy host with the `omarchy-emacs` package it also links the Omarchy theme file (see [Project layout](#-project-layout)).
 
-After installing, enable more languages by uncommenting the `(require 'lang-…)` lines in [init.el](/init.el) (check each file in [/elisp/](/elisp/) for its dependencies), then start `emacs`.
+Language layers are the `(require 'lang-…)` lines in [init.el](/init.el). Then start `emacs`.
 
 <details>
 <summary>🔧 Manual installation</summary>

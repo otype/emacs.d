@@ -1,4 +1,8 @@
 ;;; -*- lexical-binding: t; -*-
+;; js2-mode is not derived from js-mode, so apheleia does not know it.
+(with-eval-after-load 'apheleia
+  (add-to-list 'apheleia-mode-alist '(js2-mode . prettier-javascript)))
+
 ;; Format JavaScript on save with apheleia (prettier; needs `prettier' installed).
 (add-hook 'js2-mode-hook #'apheleia-mode)
 

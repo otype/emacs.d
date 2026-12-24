@@ -60,8 +60,14 @@
       vc-follow-symlinks                  t
       find-file-visit-truename            t)
 
-;; Spaces, not tabs (Go sets indent-tabs-mode buffer-locally). This was
-;; previously set as a side effect of the js2-mode block; keep it explicit.
+;; Tools installed with mise (java, node, ...) are only on the PATH of an
+;; interactive shell, not of an Emacs started as a daemon or from the launcher.
+(let ((shims (expand-file-name "~/.local/share/mise/shims")))
+  (when (file-directory-p shims)
+    (add-to-list 'exec-path shims)
+    (setenv "PATH" (concat shims path-separator (getenv "PATH")))))
+
+;; Spaces, not tabs.
 (setq-default indent-tabs-mode nil)
 
 ;; Load custom file

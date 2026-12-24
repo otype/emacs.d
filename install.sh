@@ -78,11 +78,9 @@ if command -v fc-list >/dev/null 2>&1; then
   grep -qi 'liberation mono' <<<"$fonts" || warn "font 'Liberation Mono' not found; Emacs will fall back to another font"
   grep -qi 'nerd font' <<<"$fonts" || warn "no Nerd Font found; icons may show as boxes (run M-x nerd-icons-install-fonts in Emacs)"
 fi
-for server in gopls rust-analyzer pyright; do
-  command -v "$server" >/dev/null 2>&1 || warn "language server '$server' not found (needed only if you use that language layer)"
+for tool in rust-analyzer rustfmt java pyright ruff shellcheck; do
+  command -v "$tool" >/dev/null 2>&1 || warn "'$tool' not found (needed for Rust, Java, Python or shell support)"
 done
-command -v black >/dev/null 2>&1 || warn "'black' not found; Python format-on-save will not work"
-command -v prettier >/dev/null 2>&1 || warn "'prettier' not found; JavaScript/HTML format-on-save will not work"
 if [ "$DEST" = "$HOME/.emacs.d" ] && [ -e "$HOME/.emacs" ]; then
   warn "$HOME/.emacs exists and takes precedence over $DEST/init.el; move it away"
 fi
@@ -207,7 +205,6 @@ fi
 cat <<EOF
 
 Done. Next steps:
-  - Enable more languages by uncommenting the (require 'lang-...) lines in
-    $DEST/init.el.
+  - Language layers are the (require 'lang-...) lines in $DEST/init.el.
   - Start Emacs: emacs
 EOF

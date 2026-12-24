@@ -15,7 +15,8 @@ Conventions for new bindings are in [`CLAUDE.md`](../CLAUDE.md#keybinding-prefix
 | `C-c d` | `duplicate-current-line-or-region` (whole lines, repeat with a prefix arg) | `base-global-keys.el` |
 | `C-c <f12>` | `my-reload-emacs-configuration` | `base-global-keys.el` |
 | `C-z`, `C-x C-z` | *unbound*, so Emacs is never suspended by accident | `base-global-keys.el` |
-| `C-=` | `er/expand-region` | `base-extensions.el` |
+| `C-=` | `expreg-expand` (grow the selection) | `base-extensions.el` |
+| `C-S-=` | `expreg-contract` (shrink it) | `base-extensions.el` |
 | `C-s-;` | `iedit-mode` (edit all occurrences) | `base-extensions.el` |
 | `C-a`, `<home>` | `mwim-beginning` (smart beginning of line/code/comment) | `base-extensions.el` |
 | `C-e`, `<end>` | `mwim-end` | `base-extensions.el` |
@@ -110,13 +111,6 @@ In Org buffers *(org-mode)*:
 | `C-c r t` | `org-roam-tag-add` |
 
 ## 💻 Languages
-
-### 🐹 Go *(go-mode)*
-
-| Binding | Command |
-|---|---|
-| `C-c C-r` | `go-remove-unused-imports` |
-| `C-c C-g` | `go-goto-imports` |
 
 ### 🦀 Rust *(rustic-mode)*
 
