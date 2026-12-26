@@ -134,9 +134,10 @@
          ("<tab>" . helm-execute-persistent-action)
          ("C-z"   . helm-execute-persistent-action)))
 
-;; helm-ag was removed from MELPA. helm's built-in helm-do-grep-ag and
-;; helm-projectile-rg use ripgrep when it is installed (helm's default for
-;; `helm-grep-ag-command'), falling back to ag.
+;; helm-ag was removed from MELPA. helm's built-in helm-do-grep-ag (C-c h d)
+;; uses ripgrep when it is installed (helm's default for
+;; `helm-grep-ag-command'), falling back to ag. helm-projectile-rg (C-c h a)
+;; needs ripgrep and has no ag fallback.
 
 ;; helm for git-grep(1), an incremental git-grep(1).
 ;; https://github.com/yasuyk/helm-git-grep
