@@ -71,7 +71,7 @@ fi
 say "OK    $(emacs --version | head -n1)"
 
 # Optional pieces: warn only, never install system packages.
-command -v rg >/dev/null 2>&1 || warn "rg (ripgrep) not found; helm-projectile-rg and helm-do-grep-ag will not work"
+command -v rg >/dev/null 2>&1 || warn "rg (ripgrep) not found; helm-projectile-rg will not work, helm-do-grep-ag only with ag installed"
 if command -v fc-list >/dev/null 2>&1; then
   # Capture first: `fc-list | grep -q' would die of SIGPIPE under pipefail.
   fonts="$(fc-list 2>/dev/null || true)"

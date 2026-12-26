@@ -58,7 +58,7 @@
 - [git](https://git-scm.com/) and `curl`
 - Font [Liberation Mono](https://github.com/liberationfonts/liberation-fonts)
 - A [Nerd Font](https://www.nerdfonts.com/) for the icons: install one with your package manager, or run `M-x nerd-icons-install-fonts` in Emacs
-- [ripgrep](https://github.com/BurntSushi/ripgrep) (`rg`) for project search (Helm falls back to ag if it is missing)
+- [ripgrep](https://github.com/BurntSushi/ripgrep) (`rg`) for project search (`C-c h a`). Without it, only the grep in the current directory (`C-c h d`) still works, and only if [ag](https://github.com/ggreer/the_silver_searcher) is installed
 - For Tree-sitter highlighting (Java, Python, JSON): Emacs 31 or higher and a C compiler; Emacs asks before building a grammar. On Emacs 30 the classic modes are used
 - Per language (optional):
   - Java: a JDK 21 or newer; the language server is downloaded on first use
